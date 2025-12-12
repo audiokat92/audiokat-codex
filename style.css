@@ -1,0 +1,436 @@
+/*=====================================
+ AUDIOKAT CODEX UI STYLES V5.2 FINAL
+ FROSTED GLASS EFFECT & ACCORDION POLISH
+=====================================*/
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap');
+
+/* Base Variables for the HUD Aesthetic */
+:root {
+    /* --- COLOR PALETTE (Halo/Sci-Fi Focus) --- */
+    --ui-blue-dark: #004d6e;         /* Primary deep blue background/borders */
+    --ui-blue-light: #44e8ff;        /* Primary accent color (Cyan/Teal) */
+    --ui-green-accent: #33ff8f;      /* Secondary accent (for "Operational" status) */
+    
+    /* --- CRITICAL GLASS & PANEL SETTINGS --- */
+    --glass-background: rgba(0, 77, 110, 0.4); /* Dark blue transparency for Top Nav buttons */
+    --glass-border: rgba(68, 232, 255, 0.5); /* Semi-transparent cyan border */
+    
+    /* Variables that were missing definitions */
+    --panel-glass-bg: rgba(0, 0, 0, 0.6); /* DARK background for sidebar/content area */
+    --border-color: rgba(68, 232, 255, 0.3); /* Soft border color for dashed lines, etc. */
+    --text-color: #ffffff;
+    --text-light: #ffffff; 
+    --background-dark: #000000; 
+
+    /* --- FONTS --- */
+    --font-heading: 'Rajdhani', 'Inter', sans-serif; 
+    --font-body: 'Inter', sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-color);
+    background-color: #000000;
+    /* High-Res Text Rendering */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* View Overrides */
+body.d2-view {
+    --primary-accent: #00bcd4; 
+}
+body.oh-view {
+    --primary-accent: #00ff85; /* Neon Green */
+}
+
+
+/* ========== APP LAYOUT & BACKGROUND ========== */
+
+.background-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+}
+
+#bg-video {
+    position: absolute;
+    width: 100vw; 
+    height: 100vh;
+    object-fit: cover; 
+    opacity: 0.15;
+    transition: opacity 1s;
+}
+
+/* ========== TOP NAVIGATION HEADER ========== */
+.main-header {
+    border-bottom: 1px solid var(--primary-accent); 
+    padding: 1.5rem 40px; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    
+    /* 3D/Glow Effect */
+    color: var(--ui-blue-light); 
+    text-shadow: 
+        -1px -1px 0 var(--ui-blue-dark),
+        1px -1px 0 var(--ui-blue-dark),
+        -1px 1px 0 var(--ui-blue-dark),
+        1px 1px 0 var(--ui-blue-dark),
+        0 0 5px rgba(68, 232, 255, 0.8),
+        0 0 10px rgba(68, 232, 255, 0.5);
+    margin: 0;
+    line-height: 1;
+}
+
+.header-subtitle {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    color: var(--ui-green-accent);
+    text-shadow: 0 0 3px rgba(51, 255, 143, 0.6);
+    margin-top: 5px;
+    letter-spacing: 2px;
+}
+
+.status-indicator {
+    background-color: var(--ui-green-accent);
+    box-shadow: 0 0 8px var(--ui-green-accent);
+}
+
+.header-status {
+    background: rgba(0, 188, 212, 0.08); 
+    border: 1px solid var(--primary-accent); 
+    padding: 0.5rem 1rem;
+    color: var(--primary-accent);
+    font-weight: 700;
+    font-size: 0.85em;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+    transition: all 0.2s;
+}
+
+
+/* ========== MAIN LAYOUT & SIDEBAR (Glass Panel) ========== */
+.main-layout {
+    display: flex;
+    min-height: calc(100vh - 80px); 
+}
+
+/* The Navigation Panel (Sidebar) - Frosted Glass Look with Frame */
+.nav-panel {
+    background: var(--panel-glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    
+    border-right: 2px solid var(--border-color);
+    box-shadow: inset -5px 0 10px rgba(68, 232, 255, 0.05);
+    
+    /* ROUNDED CORNERS */
+    border-top-right-radius: 8px; 
+    border-bottom-right-radius: 8px;
+    
+    width: 280px;
+    flex-shrink: 0;
+    padding: 20px 0;
+    transition: transform 0.3s ease-in-out;
+}
+
+.nav-header {
+    padding: 0 20px;
+    color: var(--primary-accent);
+    font-size: 1.2em;
+    margin-bottom: 15px;
+    border-left: 3px solid var(--primary-accent);
+    padding-left: 17px;
+    transition: all 0.2s;
+}
+
+#top-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+#top-nav .nav-btn {
+    width: 90%;
+    text-align: left;
+}
+
+/* ACCORDION HEADER (The Buttons with the blue hue) */
+.category-header, .nav-btn {
+    /* FIX: Restore Blue Glass Hue */
+    background: var(--glass-background); /* rgba(0, 77, 110, 0.4) */ 
+    border: 1px solid var(--glass-border);
+    
+    backdrop-filter: blur(10px); 
+    -webkit-backdrop-filter: blur(10px);
+    
+    color: var(--text-color);
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
+    
+    padding: 12px 15px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    transition: background 0.2s, border-color 0.3s, transform 0.1s;
+}
+
+/* Hover/Active States for Glass */
+.category-header:hover, .nav-btn:hover {
+    background: rgba(68, 232, 255, 0.2);
+    border-color: var(--ui-blue-light);
+    transform: translateY(-1px);
+}
+
+/* The active (selected) button should have a solid glow */
+.category-header.active, .nav-btn.active {
+    border-color: var(--ui-blue-light);
+    box-shadow: 0 0 15px var(--ui-blue-light);
+    background: rgba(68, 232, 255, 0.15); 
+}
+
+.category-icon {
+    margin-right: 8px;
+    font-size: 1.2em;
+}
+
+
+/* ========== CONTENT PANEL & SEARCH BAR ========== */
+
+.content-panel {
+    flex-grow: 1;
+    padding: 0 40px 40px 40px; 
+}
+
+/* Search Wrapper for the Halo terminal look */
+.search-wrapper {
+    display: flex;
+    align-items: center;
+    width: 350px; 
+    border: 1px solid var(--primary-accent);
+    background: rgba(0, 0, 0, 0.8);
+    box-shadow: 0 0 8px rgba(68, 232, 255, 0.3);
+}
+
+.search-icon-left {
+    padding: 0 10px;
+    color: var(--primary-accent);
+    font-size: 1.2em;
+}
+
+.search-input {
+    flex-grow: 1;
+    background: transparent;
+    border: none;
+    padding: 10px 0;
+    color: var(--text-color);
+    font-size: 1em;
+    font-family: var(--font-body);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--text-light);
+    text-shadow: 0 0 5px rgba(68, 232, 255, 0.5);
+}
+
+.search-button {
+    background: var(--primary-accent);
+    color: #000000; 
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.search-button:hover {
+    background: var(--ui-blue-light);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Content Area - Frosted Glass Look with HUD Frame */
+.content-area {
+    background: var(--panel-glass-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 40px; 
+    border: 1px solid var(--border-color);
+    min-height: 70vh;
+    box-shadow: 
+        0 4px 30px rgba(0, 0, 0, 0.2), 
+        inset 0 0 10px rgba(68, 232, 255, 0.2); 
+    
+    /* ROUNDED CORNERS */
+    border-radius: 8px;
+}
+
+/* Guide Index Accordion - Internal Button Look (Dropdown Content) */
+
+.category-guides {
+    padding-left: 0;
+    list-style: none;
+    max-height: 0; 
+    overflow: hidden; 
+    transition: max-height 0.3s ease-out; 
+    margin-bottom: 0;
+}
+
+.guide-button {
+    background: transparent;
+    border: none; 
+    color: var(--text-light);
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 8px 20px;
+    font-size: 0.95em;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+    margin-top: 2px;
+    
+    /* Sci-Fi Font & Bold */
+    font-family: var(--font-heading);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Hover state: Italicize */
+.guide-button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-left-color: var(--primary-accent);
+    color: var(--primary-accent);
+    
+    font-style: italic;
+}
+
+.guide-button.active {
+    color: var(--primary-accent);
+    background: rgba(0, 188, 212, 0.15); 
+    border-left-color: var(--primary-accent);
+    font-weight: 700;
+}
+
+/* --- CONTENT STYLES (DATA TERMINAL HIERARCHY) --- */
+
+.content-section h1, 
+.content-section h2, 
+.content-section h3 {
+    color: var(--primary-accent);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 5px;
+    margin-top: 30px;
+    transition: all 0.2s;
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.content-section h2 {
+    font-size: 1.6em;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.content-section blockquote {
+    border-left: 5px solid var(--primary-accent);
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 15px;
+    margin: 15px 0;
+    font-style: italic;
+    color: var(--text-color);
+    box-shadow: 0 0 5px rgba(68, 232, 255, 0.1);
+}
+
+.content-section ul, .content-section ol {
+    padding-left: 20px;
+    margin-left: 0;
+}
+
+.content-section ul li::marker {
+    color: var(--primary-accent);
+    font-size: 1.1em;
+}
+
+.content-section p {
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+/* DATA BLOCK: TABLES */
+
+.data-table-container {
+    overflow-x: auto;
+    margin: 20px 0;
+    border: 1px solid var(--primary-accent);
+    box-shadow: 0 0 10px rgba(68, 232, 255, 0.1);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table .table-header {
+    background-color: var(--primary-accent);
+    color: #000000;
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.data-table .table-cell {
+    padding: 10px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    vertical-align: top;
+    font-size: 0.9em;
+}
+
+.data-table .table-row:nth-child(even) {
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.data-table .table-row:hover {
+    background-color: rgba(68, 232, 255, 0.1);
+}
+
+/* Link Button Style (Halo-Inspired Glass Buttons) */
+.guide-link-button {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--primary-accent);
+    padding: 8px 12px;
+    margin: 5px 5px 5px 0;
+    text-decoration: none;
+    color: var(--primary-accent);
+    font-weight: 600;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    font-family: var(--font-heading);
+}
+
+.guide-link-button:hover {
+    background: var(--primary-accent);
+    color: #000000;
+}
+
+.guide-link-icon {
+    font-size: 1em;
+    margin-left: 5px;
+}

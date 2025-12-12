@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The AudioKat Game Encyclopedia</title>
+
+    <link rel="stylesheet" href="style.css"> 
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.1.0/showdown.min.js"></script>
+    
+</head>
+<body class="app-container">
+
+    <div class="background-layer">
+        <video id="bg-video" autoplay muted loop playsinline></video>
+    </div>
+    <div class="radial-overlay"></div>
+
+    <button class="mobile-menu-toggle" id="menu-toggle">
+        <span class="material-icons">menu</span>
+    </button>
+
+    <header class="main-header">
+        <div class="header-content">
+            <h1 class="header-title">AUDIOKAT CODEX</h1>
+            <h2 class="header-subtitle">// DESTINY 2 & ONCE HUMAN DATASTREAM //</h2>
+        </div>
+        <div class="header-status">
+            <span class="status-indicator"></span>
+            <span class="status-text">STATUS: Alive😂</span>
+        </div>
+    </header>
+
+    <div class="main-layout">
+        
+        <nav id="nav-menu" class="nav-panel">
+            <h3 class="nav-header">📖 GUIDE INDEX</h3>
+            
+            <div id="top-nav" class="nav-accordion">
+                <button class="nav-btn active category-header" data-view="home"><span class="material-icons category-icon">home</span> HOME</button>
+                <button class="nav-btn category-header d2-button" data-view="d2"><span class="material-icons category-icon">public</span> DESTINY 2 CODEX</button>
+                <button class="nav-btn category-header oh-button" data-view="oh"><span class="material-icons category-icon">public</span> ONCE HUMAN CODEX</button>
+            </div>
+            
+            <hr style="border-color: rgba(255, 255, 255, 0.1); margin: 10px 0;">
+
+            <div id="file-list" class="nav-accordion">
+                </div>
+        </nav>
+
+        <div class="content-panel">
+            
+            <div class="search-container">
+                <form class="search-form" onsubmit="event.preventDefault(); handleSearch(document.getElementById('search-input').value);">
+                    <div class="search-wrapper">
+                        <span class="material-icons search-icon-left">search</span>
+                        <input type="text" id="search-input" class="search-input" placeholder="ACCESS DATASTREAM BY NAME, TOPIC, OR TAG...">
+                        <button type="submit" class="search-button"><span class="material-icons">east</span></button>
+                    </div>
+                </form>
+            </div>
+
+            <main id="content-area" class="content-area">
+                <div class="content-header">
+                    <h2 id="current-title" class="content-title">WELCOME, GUARDIAN/META.</h2>
+                    <div class="content-meta">
+                        <span class="meta-tag">AUDIOKAT AI</span>
+                        <span class="meta-tag">V2.2</span>
+                    </div>
+                </div>
+                <div id="markdown-content" class="content-section">
+                    <p class="section-text">Welcome to **AudioKat's** Game Encyclopedia. Use the **Top Navigation Bar** or the **Index** (when a game view is active) to begin exploring the data stream.</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const converter = new showdown.Converter();
+        const fileListElement = document.getElementById('file-list');
+        const contentArea = document.getElementById('markdown-content');
+        const currentTitle = document.getElementById('current-title');
+        const topNavButtons = document.querySelectorAll('#top-nav button'); 
+        const navPanel = document.getElementById('nav-menu');
+        const menuToggle = document.getElementById('menu-toggle');
+        const videoElement = document.getElementById('bg-video');
+        
+        // --- DATA (WITH HOME FILE) ---
+        const files = [
+            { name: 'Home_Welcome_Protocol.md', category: 'System', game: 'home' }, 
+
+            // ONCE HUMAN (OH) CATEGORIES:
+            { name: 'OH_Scenario_ThermalTower.md', category: 'Survival & Scenario', game: 'oh' },
+            { name: 'OH_Build_ColdResistance.md', category: 'Survival & Scenario', game: 'oh' },
+            { name: 'OH_Food_ColdSurvival.md', category: 'Survival & Scenario', game: 'oh' },
+            { name: 'OH_Food_HotSurvival.md', category: 'Survival & Scenario', game: 'oh' },
+            { name: 'OH_Scenario_Manibus.md', category: 'Scenario & Lore', game: 'oh' },
+            { name: 'OH_Scenario_SCP.md', category: 'Scenario & Lore', game: 'oh' },
+            { name: 'OH_Scenario_Prismverse.md', category: 'Scenario & Lore', game: 'oh' },
+            
+            { name: 'OH_Build_Shrapnel.md', category: 'Combat Builds', game: 'oh' },
+            { name: 'OH_Build_FrostVortex.md', category: 'Combat Builds', game: 'oh' },
+            { name: 'OH_Build_PowerSurge.md', category: 'Combat Builds', game: 'oh' },
+            { name: 'OH_Build_Burn.md', category: 'Combat Builds', game: 'oh' },
+            { name: 'OH_Build_Bomber.md', category: 'Combat Builds', game: 'oh' },
+            
+            { name: 'OH_Farm_Acid.md', category: 'Resource Farming', game: 'oh' },
+            { name: 'OH_Farm_Stardust.md', category: 'Resource Farming', game: 'oh' },
+            { name: 'OH_Farm_Fuel.md', category: 'Resource Farming', game: 'oh' },
+            { name: 'OH_Farm_PreciousMetals.md', category: 'Resource Farming', game: 'oh' },
+            { name: 'OH_Farm_Resources.md', category: 'Resource Farming', game: 'oh' },
+            
+            { name: 'OH_Deviations_Combat.md', category: 'Enemies & Bosses', game: 'oh' },
+            { name: 'OH_Deviations_Territory.md', category: 'Enemies & Bosses', game: 'oh' },
+            { name: 'OH_Deviations_Shiny.md', category: 'Enemies & Bosses', game: 'oh' },
+            { name: 'OH_Dungeons_Silos.md', category: 'Dungeons & Instances', game: 'oh' },
+            { name: 'OH_Dungeon_LEA_Lab.md', category: 'Dungeons & Instances', game: 'oh' },
+            { name: 'OH_Boss_Treant.md', category: 'Enemies & Bosses', game: 'oh' },
+            { name: 'OH_Boss_Arachsiam.md', category: 'Enemies & Bosses', game: 'oh' },
+            { name: 'OH_Boss_Rabizex.md', category: 'Enemies & Bosses', game: 'oh' },
+            { name: 'OH_Boss_ShadowHound.md', category: 'Enemies & Bosses', game: 'oh' },
+
+            // DESTINY 2 (D2) CATEGORIES:
+            { name: 'D2_Exotic_Khvostov.md', category: 'Exotic Weapons', game: 'd2' },
+            { name: 'D2_Exotic_StillHunt.md', category: 'Exotic Weapons', game: 'd2' },
+            { name: 'D2_Exotic_Microcosm.md', category: 'Exotic Weapons', game: 'd2' },
+            
+            { name: 'D2_Exotic_ClassItems.md', category: 'Exotic Armor', game: 'd2' }, 
+            { name: 'D2_Exotic_ChoirOfOne.md', category: 'Exotic Armor', game: 'd2' },
+            { name: 'D2_Exotic_PraxicBlade.md', category: 'Exotic Armor', game: 'd2' },
+            { name: 'D2_Exotic_Heirloom.md', category: 'Exotic Armor', game: 'd2' },
+            
+            { name: 'D2_Build_PrismaticHunter.md', category: 'Prismatic & Class Builds', game: 'd2' },
+            { name: 'D2_Build_PrismaticWarlock.md', category: 'Prismatic & Class Builds', game: 'd2' },
+            { name: 'D2_Build_PrismaticTitan.md', category: 'Prismatic & Class Builds', game: 'd2' },
+            { name: 'D2_Build_SolarSupport.md', category: 'Prismatic & Class Builds', game: 'd2' },
+            
+            { name: 'D2_Raid_Pantheon.md', category: 'Raids & Dungeons', game: 'd2' },
+            { name: 'D2_Raid_MidEncounters.md', category: 'Raids & Dungeons', game: 'd2' },
+            { name: 'D2_Raid_FinalBoss.md', category: 'Raids & Dungeons', game: 'd2' },
+            { name: 'D2_Dungeon_VespersHost.md', category: 'Raids & Dungeons', game: 'd2' },
+            { name: 'D2_Dungeon_WarlordsRuin.md', category: 'Raids & Dungeons', game: 'd2' },
+            { name: 'D2_Activity_GM_Nightfall.md', category: 'Raids & Dungeons', game: 'd2' },
+            
+            { name: 'D2_Expansion_Renegades.md', category: 'Missions & Lore', game: 'd2' },
+            { name: 'D2_Mission_RenegadesExotic.md', category: 'Missions & Lore', game: 'd2' },
+            { name: 'D2_Episode_Revenant.md', category: 'Missions & Lore', game: 'd2' },
+            { name: 'D2_Episode_Echoes.md', category: 'Missions & Lore', game: 'd2' },
+            { name: 'D2_Lore_FinalShape.md', category: 'Missions & Lore', game: 'd2' },
+            { name: 'D2_Guide_LegendTitle.md', category: 'Missions & Lore', game: 'd2' }
+        ];
+
+        // --- 2. View Controller Function ---
+        function switchView(view) {
+            topNavButtons.forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`[data-view="${view}"]`).classList.add('active');
+
+            let filter = 'all';
+            let bgSource = '';
+
+            document.body.classList.remove('d2-view', 'oh-view');
+            
+            if (view === 'd2') {
+                filter = 'd2';
+                bgSource = 'd2_bg.mp4';
+                document.body.classList.add('d2-view');
+            } else if (view === 'oh') {
+                filter = 'oh';
+                bgSource = 'oh_bg.mp4';
+                document.body.classList.add('oh-view');
+            }
+
+            const backgroundLayer = document.querySelector('.background-layer');
+            backgroundLayer.style.display = bgSource ? 'block' : 'none';
+
+            if (bgSource) {
+                videoElement.src = ''; 
+                videoElement.src = bgSource;
+                videoElement.load();
+                videoElement.play().catch(e => console.log('Video play failed:', e));
+            } else {
+                videoElement.src = '';
+            }
+
+            if (window.innerWidth > 768) { 
+                navPanel.style.transform = 'translateX(0)';
+            }
+            
+            createMenu(filter);
+            
+            const contentHeader = document.querySelector('.content-header');
+            const metaTags = document.querySelector('.content-meta');
+
+            if (view !== 'home') {
+                const gameName = view === 'd2' ? 'Destiny 2' : 'Once Human';
+                
+                // *** FIX 3: Load the first file in the index instead of showing a blank page ***
+                const firstFile = files.find(f => f.game === filter);
+                if (firstFile) {
+                    loadFile(firstFile.name, firstFile.name.replace('.md', '').replace(/_/g, ' ').trim().toUpperCase());
+                    
+                    // Manually set the first button as active
+                    // Using a small delay to ensure elements are created before attempting to select them
+                    setTimeout(() => {
+                        const firstGuideButton = document.querySelector(`.guide-button[data-filename="${firstFile.name}"]`);
+                        if (firstGuideButton) {
+                            firstGuideButton.classList.add('active');
+                            // Expand the category for the first file
+                            const categoryPanel = firstGuideButton.closest('.category-guides');
+                            const categoryHeader = categoryPanel ? categoryPanel.previousElementSibling : null;
+
+                            if (categoryHeader) {
+                                categoryHeader.classList.add('active');
+                                categoryHeader.querySelector('.material-icons').textContent = 'expand_more';
+                                categoryPanel.style.maxHeight = categoryPanel.scrollHeight + "px";
+                            }
+                        }
+                    }, 50);
+
+                } else {
+                    currentTitle.textContent = `${gameName.toUpperCase()} CODEX ONLINE`;
+                    contentArea.innerHTML = `<p class="section-text">Data stream initialized. Select a guide from the ${gameName} Index on the left.</p>`;
+                }
+
+                contentHeader.style.display = 'flex';
+                metaTags.innerHTML = `<span class="meta-tag">${gameName.toUpperCase()}</span><span class="meta-tag">V2.2</span>`;
+
+            } else {
+                // Load the dedicated home markdown file
+                loadFile('Home_Welcome_Protocol.md', 'CODEX INITIATION'); 
+
+                contentHeader.style.display = 'flex';
+                metaTags.innerHTML = `<span class="meta-tag">AUDIOKAT AI</span><span class="meta-tag">V2.2</span>`;
+
+                fileListElement.innerHTML = '';
+            }
+        }
+
+        // --- 3. Accordion Menu Creation Function ---
+function createMenu(filter) {
+    fileListElement.innerHTML = '';
+    
+    const filteredFiles = files.filter(item => {
+        if (filter === 'all' || filter === 'home') return false; 
+        return item.game === filter;
+    });
+
+    const categorizedFiles = filteredFiles.reduce((acc, item) => {
+        acc[item.category] = acc[item.category] || [];
+        acc[item.category].push(item);
+        return acc;
+    }, {});
+
+    const sortedCategories = Object.keys(categorizedFiles).sort();
+    
+    sortedCategories.forEach(category => {
+        const header = document.createElement('button');
+        header.classList.add('category-header', `${filter}-button`);
+        header.innerHTML = `<span class="material-icons category-icon">chevron_right</span><span class="category-title">${category.toUpperCase()}</span>`;
+        header.dataset.category = category;
+        header.dataset.game = filter;
+
+        const panel = document.createElement('div');
+        panel.classList.add('category-guides');
+        panel.style.maxHeight = '0px'; // Set to 0px initially
+        panel.style.overflow = 'hidden';
+
+        categorizedFiles[category].forEach(item => {
+            const button = document.createElement('button');
+            const displayName = item.name.replace('.md', '').replace(/_/g, ' ').trim().toUpperCase();
+            
+            button.classList.add('guide-button', `${item.game}-button`);
+            button.innerHTML = `<span class="guide-title">${displayName}</span>`;
+            button.dataset.filename = item.name;
+            button.addEventListener('click', (e) => {
+                navPanel.classList.remove('mobile-open');
+
+                document.querySelectorAll('.guide-button').forEach(btn => btn.classList.remove('active'));
+                e.currentTarget.classList.add('active');
+                loadFile(item.name, displayName);
+            });
+            panel.appendChild(button);
+        });
+
+        // *** THIS IS THE CORRECTED ACCORDION LOGIC ***
+        header.addEventListener('click', () => {
+            // 1. DETERMINE STATE: Check if the panel's max-height is currently set to a value > 0px.
+            const isCurrentlyOpen = panel.style.maxHeight && panel.style.maxHeight !== '0px';
+
+            // 2. RESET ALL: Close ALL panels and reset all headers (to ensure only one is open).
+            document.querySelectorAll('.category-guides').forEach(p => {
+                p.style.maxHeight = '0px';
+                if (p.previousElementSibling) {
+                    p.previousElementSibling.classList.remove('active');
+                    p.previousElementSibling.querySelector('.material-icons').textContent = 'chevron_right';
+                }
+            });
+
+            // 3. OPEN/TOGGLE: If THIS panel was not open (meaning it was just reset to 0px), open it now.
+            if (!isCurrentlyOpen) {
+                // Open the panel by setting max-height to its full scroll height
+                panel.style.maxHeight = panel.scrollHeight + "px";
+
+                // Style the header as active
+                header.classList.add('active');
+                header.querySelector('.material-icons').textContent = 'expand_more';
+            }
+        }); 
+        // *** END OF CORRECTED ACCORDION LOGIC ***
+
+        fileListElement.appendChild(header);
+        fileListElement.appendChild(panel);
+    });
+}
+
+        // --- 4. Content Loading Function ---
+        function loadFile(filename, title) {
+            const filePath = `./Encyclopedia_Output/${filename}`;
+            currentTitle.textContent = title;
+            contentArea.innerHTML = `<div class="loading-container"><div class="loading-content"><div class="loading-spinner"></div><div class="loading-text">DATA STREAM INITIATED...</div><div class="loading-subtext">FILE: ${filename.toUpperCase()}</div></div></div>`;
+
+            fetch(filePath)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Failed to load: ${response.statusText}`);
+                    }
+                    return response.text();
+                })
+                .then(markdownText => {
+                    const htmlContent = converter.makeHtml(markdownText);
+                    contentArea.innerHTML = `<div class="content-section section-text">${htmlContent}</div>`;
+                    
+                    contentArea.querySelectorAll('a').forEach(link => {
+                        if (link.href.includes('://')) {
+                            link.classList.add('guide-link-button');
+                            link.innerHTML = `<span class="guide-link-text">${link.textContent.toUpperCase()}</span> <span class="material-icons guide-link-icon">open_in_new</span>`;
+                        } else {
+                            link.classList.add('guide-link-button');
+                            link.innerHTML = `<span class="guide-link-text">${link.textContent.toUpperCase()}</span> <span class="material-icons guide-link-icon">arrow_forward</span>`;
+                        }
+                    });
+                    
+                    contentArea.querySelectorAll('table').forEach(table => {
+                        table.classList.add('data-table');
+                        if (!table.parentNode.classList.contains('data-table-container')) {
+                             const wrapper = document.createElement('div');
+                             wrapper.classList.add('data-table-container');
+                             table.parentNode.insertBefore(wrapper, table);
+                             wrapper.appendChild(table);
+                        }
+
+                        table.querySelectorAll('tr').forEach(tr => tr.classList.add('table-row'));
+                        table.querySelectorAll('th').forEach(th => th.classList.add('table-header'));
+                        table.querySelectorAll('td').forEach(td => td.classList.add('table-cell'));
+                        table.querySelectorAll('thead tr').forEach(tr => tr.classList.add('table-header-row'));
+                    });
+                    
+                })
+                .catch(error => {
+                    contentArea.innerHTML = `<p class="section-text" style="color: var(--primary-accent);">${error.message}. Please ensure all content files are deployed in the <b>Encyclopedia_Output</b> folder.</p>`;
+                    console.error('Fetch error:', error);
+                });
+        }
+        
+        // --- 5. Event Listeners & Mobile Logic ---
+        topNavButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                navPanel.classList.remove('mobile-open'); 
+                switchView(e.target.dataset.view);
+            });
+        });
+
+        menuToggle.addEventListener('click', () => {
+            navPanel.classList.toggle('mobile-open');
+        });
+        
+        window.addEventListener('resize', () => {
+             if (window.innerWidth > 768) {
+                 navPanel.classList.remove('mobile-open'); 
+             }
+        });
+
+        switchView('home');
+    </script>
+</body>
+</html>
